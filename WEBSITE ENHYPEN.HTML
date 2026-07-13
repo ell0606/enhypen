@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENHYPEN DARK MOON CONCERT</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'NolitaSerif', 'Ginger Times', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('BACKGROUNDMAIN.jpeg') center/cover fixed;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+        nav h1 {
+            color: #ff2d2d;
+            letter-spacing: 2px;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 5px; /* Jarak rapat antara butang */
+            margin-left: auto; /* Menolak menu gambar ke paling kanan skrin */
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .nav-btn img {
+            width: 155px; 
+            height: 55px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        .halaman {
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            padding: 40px 20px;
+            min-height: 80vh;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            padding-top: 60px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+        }
+
+        .hero p {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        .ticket-btn {
+            display: inline-block;
+            background-color: #ff0000; 
+            color: #ffffff; 
+            font-size: 16px;
+            font-weight: bold;
+            padding: 14px 45px; 
+            margin-top: 30px; 
+            border: none;
+            border-radius: 50px; 
+            cursor: pointer;
+            min-width: 200px; 
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.5); 
+            transition: all 0.3s ease;
+        }
+
+        .ticket-btn:hover {
+            background-color: #b30000; 
+            transform: scale(1.08); 
+            box-shadow: 0 6px 25px rgba(255, 0, 0, 0.8);
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #ff2d2d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .sejarah-box {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: justify;
+            line-height: 1.6;
+            font-size: 1rem;
+            color: #e0e0e0;
+        }
+
+        .playlist-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .song-row {
+            display: flex;
+            align-items: center;
+            background: #1c1c1c;
+            margin: 12px auto;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .song-row:hover {
+            background: #2a2a2a;
+            transform: scale(1.02);
+            border-color: #ff4da6;
+        }
+
+        .song-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .info {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .song-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .song-artist {
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+
+        .now-playing-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(28, 28, 28, 0.95);
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: 1px solid #ff4da6;
+            color: #ff4da6;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(255, 77, 166, 0.4);
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .member-card {
+            background: #111;
+            padding: 25px 20px;
+            border-radius: 15px;
+            transition: 0.3s;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .member-card img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ff2d2d;
+            margin-bottom: 15px;
+        }
+
+        .member-card h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .member-biodata {
+            font-size: 0.88rem;
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .btn-fanpage {
+            display: inline-block;
+            background: transparent;
+            color: #ff4da6;
+            text-decoration: none;
+        }
+
+        .venue-box {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center;
+            gap: 30px; 
+            max-width: 1000px; 
+            margin: 0 auto;
+        }
+
+        .venue-column {
+            flex: 1;
+            min-width: 300px; 
+            max-width: 450px; 
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03); 
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .venue-column p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .location-image, .seats-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin: 15px 0;
+            border: 2px solid #ff0000;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .location-image:hover, .seats-image:hover {
+            transform: scale(1.02);
+        }
+
+        .map-card {
+            width: 100%;
+            background: #1a1a1a;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            transition: 0.3s;
+            margin-top: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .map-card:hover {
+            transform: scale(1.03);
+            border-color: #ff4da6;
+        }
+
+        .venue-datetime {
+            text-align: center;
+            margin-top: 30px;
+            color: #ffffff;
+            font-size: 18px;
+            background: rgba(255,255,255,0.05);
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 30px;
+        }
+
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 9999; 
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.85); 
+            backdrop-filter: blur(5px); 
+        }
+
+        .modal-content {
+            background-color: #1a1a1a;
+            color: white;
+            margin: 12% auto;
+            padding: 30px;
+            border: 2px solid #ff0000;
+            border-radius: 20px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(255, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; right: 15px;
+            color: #bbb;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover { color: #ff0000; }
+
+        .qr-image {
+            width: 200px;
+            height: 200px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: black;
+            color: gray;
+            font-size: 13px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+       
+        .price-list {
+            margin-top: 15px;
+            text-align: left;
+        }
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+   
+    <nav>
+        <h1>ENHYPEN DARK MOON</h1>
+        <div class="nav-links">
+            <button class="nav-btn" onclick="tukarHalaman('home')">
+                <img src="HOME BUTTON.png" alt="Home"> 
+            </button>
+            <button class="nav-btn" onclick="tukarHalaman('about')">
+                <img src="ABOUT BUTTON.png" alt="About"> 
+            </button>
+            <button class="nav-btn" onclick="tukarHalaman('members')">
+                <img src="MEMBERS BUTTON.png" alt="Members"> 
+            </button>
+            <button class="nav-btn" onclick="tukarHalaman('venue')">
+                <img src="VENUE&SEATS BUTTON.png" alt="Venue & Seats"> 
+            </button>
+        </div>
+    </nav>
+
+  
+    <div id="home" class="halaman">
+        <div class="hero">
+            <h2>DARK MOON WORLD TOUR</h2>
+            <p>ENHYPEN Live Concert Experience</p>
+            <button class="ticket-btn" onclick="openQR()">GET TICKETS</button>
+        </div>
+        <center>
+            <div class="venue-datetime">
+                <p><b>Date:</b> 20 July 2026</p>
+                <p><b>Time:</b> 8:00 PM</p>
+            </div>
+        </center>
+    </div>
+
+
+    <div id="about" class="halaman" style="display: none;">
+        <div class="section-title">ABOUT ENHYPEN</div>
+        
+        <div class="sejarah-box">
+            <p>
+                <b>ENHYPEN</b> ...is a global South Korean boy group formed by BELIFT LAB through the 2020 survival reality show <i>I-LAND</i>. The group consists of seven highly talented members. The name ENHYPEN was inspired by the hyphen symbol, representing connection, discovery, and growth together to create a new world. Their album concepts are closely linked to the popular webtoon series "DARK MOON," featuring an atmosphere of mystery, vampire fantasy, and edgy elements that have captivated millions of fans worldwide.
+            </p>
+        </div>
+
+        <div class="section-title">CONCERT PLAYLIST</div>
+        <div class="playlist-container">
+            <div class="song-row" onclick="playSong('DRUNK-DAZED.mp3', 'Drunk-Dazed')">
+                <img class="song-img" src="GAMBAR 1.avif" alt="Drunk-Dazed">
+                <div class="info"><div class="song-title">Drunk-Dazed</div><div class="song-artist">ENHYPEN</div></div>
+            </div>
+            <div class="song-row" onclick="playSong('TAMED DASHED.mp3', 'Tamed Dashed')">
+                <img class="song-img" src="GAMBAR 2.jpg" alt="Tamed Dashed">
+                <div class="info"><div class="song-title">Tamed Dashed</div><div class="song-artist">ENHYPEN</div></div>
+            </div>
+            <div class="song-row" onclick="playSong('FEVER.mp3', 'Fever')">
+                <img class="song-img" src="GAMBAR 3.jpg" alt="Fever">
+                <div class="info"><div class="song-title">Fever</div><div class="song-artist">ENHYPEN</div></div>
+            </div>
+            <div class="song-row" onclick="playSong('BITE ME.mp3', 'Bite Me')">
+                <img class="song-img" src="GAMBAR 4.jpg" alt="Bite Me">
+                <div class="info"><div class="song-title">Bite Me</div><div class="song-artist">ENHYPEN</div></div>
+            </div>
+            <div class="song-row" onclick="playSong('FUTURE PERFECT.mp3', 'Future Perfect')">
+                <img class="song-img" src="GAMBAR 5.jpg" alt="Future Perfect">
+                <div class="info"><div class="song-title">Future Perfect</div><div class="song-artist">ENHYPEN</div></div>
+            </div>
+            <div class="song-row" onclick="playSong('SWEET VENOM.mp3', 'Sweet Venom')">
+                <img class="song-img" src="GAMBAR 6.jpeg" alt="Sweet Venom">
+                <div class="info"><div class="song-title">Sweet Venom</div><div class="song-artist">ENHYPEN</div></div>
+            </div>
+            <div class="song-row" onclick="playSong('POLAROID LOVE.mp3', 'Polaroid Love')">
+                <img class="song-img" src="gambar6.jpg" alt="Polaroid Love">
+                <div class="info"><div class="song-title">Polaroid Love</div><div class="song-artist">ENHYPEN</div></div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="members" class="halaman" style="display: none;">
+        <div class="section-title">MEMBERS PROFILE</div>
+        <div class="members-grid">
+            <div class="member-card">
+                <img src="HEESEUNG ENHYPEN 1.JPEG" alt="Heeseung">
+                <h3>Heeseung</h3>
+                <p class="member-biodata">Heeseung first gained massive public recognition in 2020 as a contestant on the survival reality show I-LAND, where he finished in 5th place. He debuted in November 2020 as the oldest member and a highly regarded vocalist, dancer, and all-rounder of ENHYPEN. He later departed from the group in March 2026 to pursue his solo career, releasing his debut digital single "Ride or Die" as Evan in June 2026.</p>
+                <a href="https://www.instagram.com/heeseung_fanpage" target="_blank" class="btn-fanpage">📸 Instagram Fanpage</a>
+            </div>
+            <div class="member-card">
+                <img src="JAY ENHYPEN 1.JPEG" alt="Jay">
+                <h3>Jay</h3>
+                <p class="member-biodata">Position: Vocalist, Dancer, Rapper <br>Birthday: April 20, 2002 <br>Nationality: Korean-American <br>MBTI: ENFJ <br>Fun Fact: Born in Seattle, Washington, he is known for being the best cook in the group and a passionate guitar player with a collection of 9 guitars.</p>
+                <a href="https://www.instagram.com/jay_enhypen_fans" target="_blank" class="btn-fanpage">📸 Instagram Fanpage</a>
+            </div>
+            <div class="member-card">
+                <img src="JAKE ENHYPEN 1.JPEG" alt="Jake">
+                <h3>Jake</h3>
+                <p class="member-biodata">Position: Vocalist, Rapper, Dancer <br> Birthday: November 15, 2002 <br> Nationality: South Korean-Australian <br>MBTI: ISTJ <br>Fun Fact: He was raised in Australia and is known for being a talented basketball player, as well as being a proud dog dad to his dog, Layla.</p>
+                <a href="https://www.instagram.com/jake_fanbase" target="_blank" class="btn-fanpage">📸 Instagram Fanpage</a>
+            </div>
+            <div class="member-card">
+                <img src="SUNGHOON ENHYPEN 1.JPEG" alt="Sunghoon">
+                <h3>Sunghoon</h3>
+                <p class="member-biodata">Position: Vocalist, Dancer <br>Birthday: December 8, 2002 <br>Nationality: South Korean <br>MBTI: ISTJ <br>Fun Fact: He is a former competitive figure skater who won multiple international medals before transitioning to becoming an idol.</p>
+                <a href="https://www.instagram.com/sunghoon_gallery" target="_blank" class="btn-fanpage">📸 Instagram Fanpage</a>
+            </div>
+            <div class="member-card">
+                <img src="SUNOO ENHYPEN 1.JPEG" alt="Sunoo">
+                <h3>Sunoo</h3>
+                <p class="member-biodata">Position: Vocalist, Dancer <br>Birthday: June 24, 2003 <br>Nationality: South Korean <br>MBTI: ENFP <br>Fun Fact: Known for his bright, sunshine-like energy, he has a deep love for mint chocolate and is often considered the mood-maker of the group.</p>
+                <a href="https://www.instagram.com/sunoo_sweet" target="_blank" class="btn-fanpage">📸 Instagram Fanpage</a>
+            </div>
+            <div class="member-card">
+                <img src="JUNGWON ENHYPEN 1.JPEG" alt="Jungwon">
+                <h3>Jungwon</h3>
+                <p class="member-biodata">Position: Leader, Vocalist, Dancer <br>Birthday: February 9, 2004 <br>Nationality: South Korean <br>MBTI: ISTJ <br>Fun Fact: He was a former Big Hit Entertainment trainee alongside Jay, Sunghoon, and Heeseung. He is the youngest member of the group.</p>
+                <a href="https://www.instagram.com/jungwon_updates" target="_blank" class="btn-fanpage">📸 Instagram Fanpage</a>
+            </div>
+            <div class="member-card">
+                <img src="NIKI ENHYPEN 1.JPEG" alt="Ni-Ki">
+                <h3>Ni-Ki</h3>
+                <p class="member-biodata">Position: Main Dancer, Vocalist, Rapper, Maknae <br>Birthday: December 9, 2005 <br>Nationality: Japanese <br>MBTI: ENFJ <br>Fun Fact: Hailing from Okayama, Japan, he is widely regarded as the group's main dancer and a prodigy who began dancing at a very young age.</p>
+                <a href="https://www.instagram.com/niki_dance_zone" target="_blank" class="btn-fanpage">📸 Instagram Fanpage</a>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="venue" class="halaman" style="display: none;">
+        <div class="section-title">VENUE & SEATS INFO</div>
+        <div class="venue-box">
+            <div class="venue-column">
+                <p><b>Location:</b> Axiata Arena, Kuala Lumpur</p>
+                <img src="AXIATA ARENA.jpg" alt="Enhypen Concert Place" class="location-image">
+                
+                <div class="direction-box" style="text-align: left; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px;">
+                    <h4>🗺️ Directions </h4>
+                    <p style="margin-top: 10px;"><b>Taking the LRT:</b> Get off at <b>Stesen LRT Bukit Jalil</b>. Take 5–10 minute walk via the covered pedestrian bridge directly to Axiata Arena.</p>
+                    <br>
+                    <p><b>Driving a car:</b> Via the KESAS Highway, take the Bukit Jalil exit. Parking is available on Level C or in the open-air area.</p>
+                </div>
+
+                <a href="https://maps.google.com" target="_blank" style="text-decoration:none;">
+                    <div class="map-card">
+                        <img src="maps.jfif" style="width:100%; height:140px; object-fit:cover; display:block;" alt="Map">
+                        <div style="padding:12px; text-align:left;">
+                            <h3 style="margin:0;color:#ff4da6;font-size:15px;">📍 Open Google Maps</h3>
+                            <p style="margin:5px 0 0;color:#aaa;font-size:12px;">Click for live GPS navigation</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="venue-column">
+                <p><b>Seating Layout & Prices</b></p>
+                <img src="SEAT 1.jpg" alt="Enhypen Concert Seating Plan" class="seats-image">
+                
+                <div class="price-list">
+                    <div class="price-item"><span class="price-name">🟠 VIP (Standing/Seated)</span><span class="price-value">RM 888</span></div>
+                    <div class="price-item"><span class="price-name">🔴 CAT 1</span><span class="price-value">RM 688</span></div>
+                    <div class="price-item"><span class="price-name">🟣 CAT 2</span><span class="price-value">RM 488</span></div>
+                    <div class="price-item"><span class="price-name">⚪️ CAT 3</span><span class="price-value">RM 288</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <audio id="audioPlayer"></audio>
+    <div class="now-playing-bar" id="playingBar" style="display: none;">
+        🎵 Now Playing: <span id="nowPlaying">None</span>
+    </div>
+
+
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeQR()">×</span>
+            <h3>Scan Here for Tickets</h3>
+            <img src="qr.png" alt="QR Code Tickets" class="qr-image">
+        </div>
+    </div>
+
+
+    <footer>
+        ©️ 2026 ENHYPEN DARK MOON CONCEPT WEBSITE
+    </footer>
+
+  
+    <script>
+        function tukarHalaman(idHalaman) {
+            const semuaHalaman = ['home', 'about', 'members', 'venue'];
+            
+            semuaHalaman.forEach(halaman => {
+                const element = document.getElementById(halaman);
+                if(element) {
+                    element.style.display = 'none';
+                    element.classList.remove('halaman');
+                }
+            });
+     
+            const halamanAktif = document.getElementById(idHalaman);
+            if(halamanAktif) {
+                halamanAktif.style.display = 'block';
+                setTimeout(() => {
+                    halamanAktif.classList.add('halaman');
+                }, 10);
+            }
+            window.scrollTo(0, 0); 
+        }
+
+        function playSong(songFile, title) {
+            let player = document.getElementById("audioPlayer");
+            let text = document.getElementById("nowPlaying");
+            let bar = document.getElementById("playingBar");
+
+            player.src = songFile;
+            player.play().catch(error => {
+                console.log("Audio tidak dapat dimainkan:", error);
+                alert("Fail lagu " + songFile + " tidak dijumpai. Pastikan fail .mp3 ada di dalam folder yang sama dengan fail HTML ini!");
+            });
+
+            if(text) text.innerText = title;
+            if(bar) bar.style.display = "block"; 
+        }
+
+        function openQR() {
+            document.getElementById("qrModal").style.display = "block";
+        }
+
+        function closeQR() {
+            document.getElementById("qrModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById("qrModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
